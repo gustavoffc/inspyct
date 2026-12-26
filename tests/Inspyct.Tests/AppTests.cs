@@ -27,7 +27,9 @@ public sealed class AppTests : IDisposable
             await state.CheckAsync();
             Assert.False(state.IsChecking);
             Assert.Equal(2, state.Report!.Findings.Count(f => f.NeedsAdmin)); // Dijo que no: queda gris y el resto está.
-            Assert.Equal(Status.Look, Mine()!.Status);
+            // "Mirar", o "resolver" si el proyecto está en una carpeta temporal: ahí es sospechoso de verdad.
+            var status = Mine()!.Status;
+            Assert.True(status is Status.Look or Status.Fix, $"{status}");
 
             Assert.Equal("fix.done", (await state.FixAsync(Mine()!)).Key);
             Assert.Null(Mine());
@@ -35,7 +37,7 @@ public sealed class AppTests : IDisposable
 
             Assert.Equal("changes.back", (await state.UndoAsync(state.Store.Changes.Single())).Key);
             Assert.True(state.Store.Changes.Single().Undone);
-            Assert.Equal(Status.Look, Mine()!.Status);
+            Assert.Equal(status, Mine()!.Status);
 
             state.Acknowledge(Mine()!, true);
             Assert.True(Mine() is { Status: Status.Good, Acknowledged: true });
