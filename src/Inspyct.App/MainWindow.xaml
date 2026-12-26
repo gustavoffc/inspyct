@@ -1,0 +1,61 @@
+<Window x:Class="Inspyct.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:Inspyct.App" Title="inSPYct" Width="1120" Height="780" MinWidth="940" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Paper}" UseLayoutRounding="True">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <Border Background="{DynamicResource Brand}">
+      <DockPanel Margin="20,26,20,20" LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top" Margin="2,0,0,0" AutomationProperties.Name="inSPYct">
+          <StackPanel Orientation="Horizontal" TextElement.FontFamily="{StaticResource Display}" TextElement.FontSize="36" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource BrandInk}">
+            <TextBlock Text="in" VerticalAlignment="Center"/>
+            <Border Background="{DynamicResource Marker}" CornerRadius="3" Padding="5,0,4,0" Margin="3,0,3,0" VerticalAlignment="Center">
+              <TextBlock Text="SPY" Foreground="{DynamicResource MarkerInk}"/>
+            </Border>
+            <TextBlock Text="ct" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="{app:T app.slogan}" FontFamily="{StaticResource Reading}" FontSize="14" Foreground="{DynamicResource BrandInkSoft}" Margin="1,6,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="Menu" DockPanel.Dock="Top" Margin="-4,34,-4,0" AutomationProperties.Name="{app:T nav.main}">
+          <RadioButton x:Name="NavCheck" Style="{StaticResource Nav}" Tag="&#xE721;" Content="{app:T nav.check}" Checked="Navigate" Click="NavigateAgain"/>
+          <RadioButton x:Name="NavAntivirus" Style="{StaticResource Nav}" Tag="&#xEA18;" Content="{app:T nav.antivirus}" Checked="Navigate" Click="NavigateAgain"/>
+          <RadioButton x:Name="NavTimeline" Style="{StaticResource Nav}" Tag="&#xE81C;" Content="{app:T nav.timeline}" Checked="Navigate" Click="NavigateAgain"/>
+          <RadioButton x:Name="NavChanges" Style="{StaticResource Nav}" Tag="&#xE7A7;" Content="{app:T nav.changes}" Checked="Navigate" Click="NavigateAgain"/>
+          <RadioButton x:Name="NavPrivacy" Style="{StaticResource Nav}" Tag="&#xE72E;" Content="{app:T nav.privacy}" Checked="Navigate" Click="NavigateAgain"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom">
+          <StackPanel x:Name="ThemeBar" Orientation="Horizontal" Margin="-4,0,0,0" AutomationProperties.Name="{app:T ui.theme}">
+            <RadioButton x:Name="ThemeSystem" GroupName="Theme" Style="{StaticResource Segment}" ToolTip="{app:T theme.System}" AutomationProperties.Name="{app:T theme.System}" Checked="ChangeTheme"><TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Symbols}" FontSize="15"/></RadioButton>
+            <RadioButton x:Name="ThemeLight" GroupName="Theme" Style="{StaticResource Segment}" ToolTip="{app:T theme.Light}" AutomationProperties.Name="{app:T theme.Light}" Checked="ChangeTheme"><TextBlock Text="&#xE706;" FontFamily="{StaticResource Symbols}" FontSize="15"/></RadioButton>
+            <RadioButton x:Name="ThemeDark" GroupName="Theme" Style="{StaticResource Segment}" ToolTip="{app:T theme.Dark}" AutomationProperties.Name="{app:T theme.Dark}" Checked="ChangeTheme"><TextBlock Text="&#xE708;" FontFamily="{StaticResource Symbols}" FontSize="15"/></RadioButton>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="-4,0,0,10" AutomationProperties.Name="{app:T ui.language}">
+          <RadioButton x:Name="LanguageEn" GroupName="Language" Style="{StaticResource Segment}" Content="English" Checked="ChangeLanguage"/>
+          <RadioButton x:Name="LanguageEs" GroupName="Language" Style="{StaticResource Segment}" Content="Español" Checked="ChangeLanguage"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{app:T ui.private}" FontFamily="{StaticResource Reading}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource BrandInkSoft}" Margin="2,0,0,16"/>
+      </DockPanel>
+    </Border>
+
+    <ContentControl x:Name="Host" Grid.Column="1" Focusable="False"/>
+
+    <!-- Avisos y confirmaciones, sin abrir otra ventana. -->
+    <Grid x:Name="Overlay" Grid.ColumnSpan="2" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" KeyDown="OverlayKey">
+      <Border Background="#99080C1E"/>
+      <Border Background="{DynamicResource Surface}" CornerRadius="12" Width="500" Padding="30,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="OverlayTitle" Style="{StaticResource H2}" FontSize="22" Margin="0,0,0,12"/>
+          <TextBlock x:Name="OverlayText" Style="{StaticResource Body}"/>
+          <TextBlock x:Name="OverlayNote" Style="{StaticResource Small}" Margin="0,12,0,0"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button x:Name="OverlayNo" Content="{app:T ui.cancel}" Margin="0,0,10,0" Click="OverlayAnswer"/>
+            <Button x:Name="OverlayYes" Style="{StaticResource Primary}" Click="OverlayAnswer"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

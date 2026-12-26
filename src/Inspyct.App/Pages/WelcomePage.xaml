@@ -1,0 +1,10 @@
+<UserControl x:Class="Inspyct.App.Pages.WelcomePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="clr-namespace:Inspyct.App">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="52,40,52,40" MaxWidth="660" HorizontalAlignment="Left">
+      <TextBlock Style="{StaticResource H1}" Text="{app:T welcome.title}"/>
+      <StackPanel x:Name="Points" Margin="0,24,0,0"/>
+      <TextBlock Style="{StaticResource Small}" Text="{app:T welcome.note}" Margin="0,6,0,0"/>
+      <Button x:Name="StartButton" Style="{StaticResource Big}" Content="{app:T welcome.start}" HorizontalAlignment="Left" Margin="0,26,0,0" Click="Begin"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,40 @@
+<UserControl x:Class="Inspyct.App.Pages.HomePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="clr-namespace:Inspyct.App">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="52,40,52,36" MaxWidth="860">
+      <!-- Antes de revisar y mientras revisa -->
+      <StackPanel x:Name="Before" HorizontalAlignment="Center" Margin="0,28,0,0" MaxWidth="560">
+        <app:Eye x:Name="BigEye" Height="200" Width="344" Outline="{DynamicResource Ink}" White="{DynamicResource EyeWhite}" Iris="{DynamicResource Accent}" Track="{DynamicResource Line}" Pupil="{DynamicResource MarkerInk}"/>
+        <TextBlock x:Name="BeforeTitle" Style="{StaticResource H1}" TextAlignment="Center" Margin="0,30,0,0" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel x:Name="Intro">
+          <TextBlock Style="{StaticResource Body}" Text="{app:T home.text}" TextAlignment="Center" Margin="0,10,0,0"/>
+          <Button x:Name="CheckButton" Style="{StaticResource Big}" Content="{app:T home.check}" HorizontalAlignment="Center" Margin="0,24,0,0" Click="Check"/>
+          <TextBlock x:Name="AdminNote" Style="{StaticResource Small}" Text="{app:T home.admin}" TextAlignment="Center" Margin="0,22,0,0"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Resultado -->
+      <StackPanel x:Name="After">
+        <DockPanel>
+          <app:Eye x:Name="ResultEye" DockPanel.Dock="Left" Height="136" Width="234" Margin="0,0,34,0" Outline="{DynamicResource Ink}" White="{DynamicResource EyeWhite}" Track="{DynamicResource Line}" Pupil="{DynamicResource MarkerInk}"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="Verdict" Style="{StaticResource H1}" AutomationProperties.LiveSetting="Polite"/>
+            <WrapPanel x:Name="Counts" Margin="0,12,0,0"/>
+            <WrapPanel Margin="0,8,0,0">
+              <Button Content="{app:T home.again}" Margin="0,2,14,2" Click="Check"/>
+              <TextBlock x:Name="When" Style="{StaticResource Small}" VerticalAlignment="Center"/>
+            </WrapPanel>
+          </StackPanel>
+        </DockPanel>
+        <Border x:Name="Missing" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="18,10,10,10" Margin="0,24,0,0">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="{app:T home.complete}" Click="Check"/>
+            <TextBlock Style="{StaticResource Soft}" Text="{app:T home.missing}" VerticalAlignment="Center"/>
+          </DockPanel>
+        </Border>
+        <Border Background="{DynamicResource Surface}" CornerRadius="10" Padding="6" Margin="0,24,0,0">
+          <StackPanel x:Name="Areas"/>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

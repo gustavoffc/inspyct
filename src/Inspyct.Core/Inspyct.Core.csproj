@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.0" />
+    <EmbeddedResource Include="Texts\*.json" LogicalName="Texts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\*.json" LogicalName="Data.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Inspyct.Tests" />
+    <InternalsVisibleTo Include="Shots" />
+  </ItemGroup>
+</Project>

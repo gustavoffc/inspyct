@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Paper" Color="#151A33"/>
+  <SolidColorBrush x:Key="Surface" Color="#1E2546"/>
+  <SolidColorBrush x:Key="Hover" Color="#28305A"/>
+  <SolidColorBrush x:Key="Line" Color="#39426E"/>
+  <SolidColorBrush x:Key="Ink" Color="#EDF0FC"/>
+  <SolidColorBrush x:Key="InkSoft" Color="#B4BCDC"/>
+  <SolidColorBrush x:Key="Accent" Color="#AAB6FF"/>
+  <SolidColorBrush x:Key="AccentHover" Color="#C3CBFF"/>
+  <SolidColorBrush x:Key="AccentInk" Color="#151A33"/>
+  <SolidColorBrush x:Key="Brand" Color="#1B2456"/>
+  <SolidColorBrush x:Key="BrandHover" Color="#33408A"/>
+  <SolidColorBrush x:Key="BrandInk" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="BrandInkSoft" Color="#CFD6FA"/>
+  <SolidColorBrush x:Key="Marker" Color="#F4EE7A"/>
+  <SolidColorBrush x:Key="MarkerInk" Color="#161B33"/>
+  <SolidColorBrush x:Key="EyeWhite" Color="#EDF0FC"/>
+  <SolidColorBrush x:Key="StatusFix" Color="#FF9A9A"/>
+  <SolidColorBrush x:Key="StatusLook" Color="#FFC56B"/>
+  <SolidColorBrush x:Key="StatusGood" Color="#7FDDB0"/>
+  <SolidColorBrush x:Key="StatusUnknown" Color="#B4BCDC"/>
+</ResourceDictionary>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>inSPYct</AssemblyName>
+    <RootNamespace>Inspyct.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('inspyct.ico')">inspyct.ico</ApplicationIcon>
+    <StartupObject>Inspyct.App.Start</StartupObject>
+    <AssemblyTitle>inSPYct</AssemblyTitle>
+    <Description>Who's watching?</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shots" />
+    <ProjectReference Include="..\Inspyct.Core\Inspyct.Core.csproj" />
+    <Resource Include="inspyct.ico" Condition="Exists('inspyct.ico')" />
+  </ItemGroup>
+</Project>

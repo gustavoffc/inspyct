@@ -1,0 +1,16 @@
+[
+  { "id": "teamviewer", "name": "TeamViewer", "processes": ["TeamViewer", "TeamViewer_Service"], "services": ["TeamViewer"], "apps": ["TeamViewer"], "alwaysOn": false },
+  { "id": "anydesk", "name": "AnyDesk", "processes": ["AnyDesk"], "services": ["AnyDesk"], "apps": ["AnyDesk"], "alwaysOn": false },
+  { "id": "rustdesk", "name": "RustDesk", "processes": ["rustdesk"], "services": ["RustDesk"], "apps": ["RustDesk"], "alwaysOn": false },
+  { "id": "screenconnect", "name": "ScreenConnect", "processes": ["ScreenConnect.ClientService", "ScreenConnect.WindowsClient"], "services": ["ScreenConnect Client*"], "apps": ["ScreenConnect Client*", "ConnectWise Control*"], "alwaysOn": true },
+  { "id": "ultraviewer", "name": "UltraViewer", "processes": ["UltraViewer_Desktop", "UltraViewer_Service"], "services": ["UltraViewService", "UltraViewer*"], "apps": ["UltraViewer*"], "alwaysOn": false },
+  { "id": "supremo", "name": "Supremo", "processes": ["Supremo", "SupremoService", "SupremoSystem"], "services": ["SupremoService"], "apps": ["Supremo*"], "alwaysOn": false },
+  { "id": "vnc", "name": "VNC", "processes": ["winvnc", "vncserver", "tvnserver", "uvnc_service"], "services": ["tvnserver", "vncserver", "uvnc_service", "winvnc*"], "apps": ["TightVNC*", "UltraVNC*", "RealVNC*", "VNC Server*", "TigerVNC*"], "alwaysOn": true },
+  { "id": "chromeremote", "name": "Chrome Remote Desktop", "processes": ["remoting_host"], "services": ["chromoting"], "apps": ["Chrome Remote Desktop Host"], "alwaysOn": true },
+  { "id": "splashtop", "name": "Splashtop", "processes": ["SRService", "SRManager", "SRServer"], "services": ["SplashtopRemoteService"], "apps": ["Splashtop Streamer*"], "alwaysOn": true },
+  { "id": "logmein", "name": "LogMeIn", "processes": ["LogMeIn", "LMIGuardianSvc"], "services": ["LogMeIn", "LMIGuardianSvc"], "apps": ["LogMeIn*"], "alwaysOn": true },
+  { "id": "radmin", "name": "Radmin", "processes": ["rserver3"], "services": ["RServer3"], "apps": ["Radmin Server*"], "alwaysOn": true },
+  { "id": "ammyy", "name": "Ammyy Admin", "processes": ["AA_v3", "AMMYY_Admin"], "services": ["AmmyyAdmin*"], "apps": ["Ammyy*"], "alwaysOn": false },
+  { "id": "atera", "name": "Atera Agent", "processes": ["AteraAgent"], "services": ["AteraAgent"], "apps": ["AteraAgent*"], "alwaysOn": true },
+  { "id": "meshagent", "name": "MeshCentral Agent", "processes": ["MeshAgent"], "services": ["Mesh Agent"], "apps": ["Mesh Agent*"], "alwaysOn": true }
+]

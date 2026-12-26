@@ -1,0 +1,15 @@
+<UserControl x:Class="Inspyct.App.Pages.AreaPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="clr-namespace:Inspyct.App">
+  <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="52,28,52,36" MaxWidth="860">
+      <Button HorizontalAlignment="Left" Margin="-14,0,0,10" BorderBrush="Transparent" Click="Back">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Symbols}" FontSize="13" VerticalAlignment="Center" Margin="0,1,9,0"/>
+          <TextBlock Text="{app:T ui.back}"/>
+        </StackPanel>
+      </Button>
+      <TextBlock x:Name="Question" Style="{StaticResource H1}"/>
+      <TextBlock x:Name="Summary" Style="{StaticResource Soft}" Margin="0,4,0,22"/>
+      <StackPanel x:Name="List"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
