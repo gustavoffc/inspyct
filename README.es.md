@@ -6,6 +6,10 @@
 
 ![Resultado de una sección, con datos inventados](docs/img/oculto.png)
 
+## Descarga
+
+**[Descargar inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (68 MB, Windows 10 u 11 de 64 bits). No hay que instalar nada: abrilo y apretá **Check this computer**. Arranca en inglés; el español se elige abajo a la izquierda.
+
 ## Qué revisa
 
 - **¿Puede entrar alguien?** Programas de acceso remoto (TeamViewer, AnyDesk y 12 más) y quién los usó, Escritorio remoto, inicios de sesión desde otras computadoras, usuarios, carpetas compartidas.

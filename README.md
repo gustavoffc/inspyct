@@ -6,6 +6,10 @@
 
 ![Check result, with sample data](docs/img/result.png)
 
+## Download
+
+**[Download inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (68 MB, 64-bit Windows 10 or 11). There is nothing to install: open it and press **Check this computer**.
+
 ## What it checks
 
 - **Can someone get in?** Remote access programs (TeamViewer, AnyDesk and 12 more) and who used them, Remote Desktop, sign-ins from other computers, users, shared folders.
