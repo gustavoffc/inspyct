@@ -14,6 +14,7 @@ namespace Shots;
 /// <summary>
 /// Saca una foto de cada pantalla en los dos idiomas y los dos temas, con datos inventados, y arma el ícono.
 ///   Shots pantallas CARPETA [real]
+///   Shots readme CARPETA
 ///   Shots icono ARCHIVO.ico
 ///   Shots canal
 /// </summary>
@@ -30,10 +31,16 @@ internal static class Program
         app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
         if (args[0] == "icono") Icon(args[1]);
-        else Screens(args[1], args.Contains("real"));
+        else Screens(args[1], args.Contains("real"), args[0] == "readme");
     }
 
-    private static void Screens(string folder, bool real)
+    // Las que van en el README, todas del mismo tamaño para que queden parejas.
+    private static readonly Dictionary<string, string> Readme = new()
+    {
+        ["4-resultado"] = "resultado", ["5-Access"] = "entrar", ["6-antivirus"] = "antivirus", ["7-linea-de-tiempo"] = "linea-de-tiempo", ["8-cambios"] = "cambios",
+    };
+
+    private static void Screens(string folder, bool real, bool readme)
     {
         Directory.CreateDirectory(folder);
         var data = Directory.CreateTempSubdirectory("inspyct-shots").FullName;
@@ -52,6 +59,7 @@ internal static class Program
                     window.Show();
                     void Save(string name, double height = 780)
                     {
+                        if (readme) { if (!Readme.TryGetValue(name, out name!)) return; height = 780; }
                         window.Height = height;
                         Settle();
                         Write((FrameworkElement)window.Content, Path.Combine(folder, $"{name}-{language}-{theme}.png".ToLowerInvariant()));
@@ -68,18 +76,20 @@ internal static class Program
                     state.Show(report);
                     Save("4-resultado");
                     foreach (var area in Enum.GetValues<Area>()) { window.ShowArea(area); Save($"5-{area}", real ? 1500 : 1250); }
+                    window.NavAntivirus.IsChecked = true;
                     window.Show(new AntivirusPage(window, state, Sample.Antivirus()));
                     Save("6-antivirus");
                     state.ShowScan(ScanKind.Quick, DateTime.Now.AddSeconds(-12));
                     Save("6-analizando");
                     state.ShowScan(null, default);
-                    window.Show(new TimelinePage(window, state));
+                    window.NavTimeline.IsChecked = true;
                     Save("7-linea-de-tiempo");
-                    window.Show(new ChangesPage(window, state));
+                    window.NavChanges.IsChecked = true;
                     Save("8-cambios-vacio");
                     foreach (var change in Sample.Changes()) store.Add(change);
                     window.Show(new ChangesPage(window, state));
                     Save("8-cambios");
+                    window.ShowHome();
                     window.ShowArea(Area.Hidden);
                     var fix = Sample.Changes()[0].Request;
                     _ = window.AskAsync(Loc.Get("fix.title"), Loc.Get($"fix.{fix.Kind}", fix.Target, fix.Extra), Loc.Get("fix.confirm"), $"{Loc.Get("fix.undo.note")} {Loc.Get("fix.admin")}");

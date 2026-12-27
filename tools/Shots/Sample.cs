@@ -14,11 +14,11 @@ internal static class Sample
 
     public static Report Report()
     {
-        var session = new RemoteSession("TeamViewer", Now.AddDays(-9).AddHours(-3), Now.AddDays(-9).AddHours(-2), "PC-SOPORTE (123456789)");
-        AdminData admin = new([], Now.AddDays(-31), [], [new("ExclusionPath", @"D:\Juegos")]);
+        var session = new RemoteSession("TeamViewer", Now.AddDays(-9).AddHours(-3), Now.AddDays(-9).AddHours(-2), "SUPPORT-PC (123456789)");
+        AdminData admin = new([], Now.AddDays(-31), [], [new("ExclusionPath", @"D:\Games")]);
         BrowserData browser = new(["Chrome", "Edge"],
-            [new("Chrome", "Default", "aaaa", "Bloqueador", true, ExtensionOrigin.Store, true), new("Chrome", "Default", "bbbb", "Cupones Ya", true, ExtensionOrigin.Folder, true), new("Edge", "Default", "cccc", "Notas", true, ExtensionOrigin.Store, false)],
-            [new("Chrome", "Default", SitePermissionKind.Notifications, "premios.example"), new("Chrome", "Default", SitePermissionKind.Camera, "reunion.example")], [], []);
+            [new("Chrome", "Default", "aaaa", "Ad Blocker", true, ExtensionOrigin.Store, true), new("Chrome", "Default", "bbbb", "Coupons Now", true, ExtensionOrigin.Folder, true), new("Edge", "Default", "cccc", "Notes", true, ExtensionOrigin.Store, false)],
+            [new("Chrome", "Default", SitePermissionKind.Notifications, "prizes.example"), new("Chrome", "Default", SitePermissionKind.Camera, "meeting.example")], [], []);
         (string Check, IEnumerable<Finding> Findings)[] all =
         [
             ("remote-tools", RemoteRules.Tools([new("teamviewer", "TeamViewer", true, true, @"C:\Program Files\TeamViewer\TeamViewer.exe", @"C:\Program Files\TeamViewer\Connections_incoming.txt", [session])])),
@@ -30,12 +30,12 @@ internal static class Sample
             ("users", RemoteRules.Users([new("ana", true, true, false), new("Invitado", false, false, true)], null, Now)),
             ("shares", RemoteRules.Shares([])),
             ("camera", PrivacyRules.Uses(DeviceKind.Camera, [new(DeviceKind.Camera, "Zoom", P(@"C:\Zoom.exe", Known), Now.AddDays(-1), Now.AddDays(-1))])),
-            ("microphone", PrivacyRules.Uses(DeviceKind.Microphone, [new(DeviceKind.Microphone, "Grabador", P(@"C:\Grabador\grabador.exe", None), Now.AddDays(-4), Now.AddDays(-4))])),
+            ("microphone", PrivacyRules.Uses(DeviceKind.Microphone, [new(DeviceKind.Microphone, "Recorder", P(@"C:\Recorder\recorder.exe", None), Now.AddDays(-4), Now.AddDays(-4))])),
             ("location", PrivacyRules.Uses(DeviceKind.Location, [])),
             ("site-permissions", PrivacyRules.Sites(browser)),
             ("autoruns", HiddenRules.Autoruns([
-                new(StartSource.RunUser, "Actualizador", @"C:\Users\ana\AppData\Local\Temp\upd.exe", "", P(Path.Combine(Path.GetTempPath(), "upd.exe"), None), true),
-                new(StartSource.RunUser, "Lanzador de juegos", @"C:\Juegos\lanzador.exe", "", P(@"C:\Juegos\lanzador.exe", None), true),
+                new(StartSource.RunUser, "Updater", @"C:\Users\ana\AppData\Local\Temp\upd.exe", "", P(Path.Combine(Path.GetTempPath(), "upd.exe"), None), true),
+                new(StartSource.RunUser, "Game Launcher", @"C:\Games\launcher.exe", "", P(@"C:\Games\launcher.exe", None), true),
                 new(StartSource.RunUser, "OneDrive", @"C:\OneDrive.exe", "", P(@"C:\OneDrive.exe", Known), true)])),
             ("odd-starts", HiddenRules.Unusual([])),
             ("running", HiddenRules.Running([new(1, P(@"C:\a.exe", Known))])),
@@ -59,7 +59,7 @@ internal static class Sample
         [
             new(Now.AddHours(-9), TimelineKind.Power, new Text("timeline.power.start"), ""),
             new(Now.AddDays(-1), TimelineKind.Camera, new Text("timeline.camera", "Zoom"), ""),
-            new(Now.AddDays(-4), TimelineKind.Microphone, new Text("timeline.microphone", "Grabador"), ""),
+            new(Now.AddDays(-4), TimelineKind.Microphone, new Text("timeline.microphone", "Recorder"), ""),
             new(Now.AddDays(-6).Date, TimelineKind.Installed, new Text("timeline.installed", "Zoom"), "Zoom Video Communications") { DateOnly = true },
             new(session.Start, TimelineKind.Remote, new Text("timeline.remote.minutes", "TeamViewer", 60), session.Who),
             new(session.Start.AddHours(-1), TimelineKind.Power, new Text("timeline.power.crash"), ""),
@@ -70,11 +70,11 @@ internal static class Sample
     private static DefenderState Defender => new(true, true, Now.AddHours(-7), Now.AddDays(-2), TimeSpan.FromSeconds(74), null, null);
 
     public static AntivirusView Antivirus() => new(new("Windows Defender", true, true, true), Defender,
-        [new(1, "Trojan:Win32/Ejemplo", 5, false, [@"C:\Users\ana\Downloads\factura.exe"], Now.AddDays(-20))]);
+        [new(1, "Trojan:Win32/Example", 5, false, [@"C:\Users\ana\Downloads\invoice.exe"], Now.AddDays(-20))]);
 
     public static IReadOnlyList<Change> Changes() =>
     [
-        new("1", Now, new(FixKind.StartupItem, nameof(StartSource.RunUser), "Actualizador"), "", "hidden.autorun.danger.t", ["Actualizador"], "autoruns"),
+        new("1", Now, new(FixKind.StartupItem, nameof(StartSource.RunUser), "Updater"), "", "hidden.autorun.danger.t", ["Updater"], "autoruns"),
         new("2", Now.AddDays(-1), new(FixKind.RemoteAssistance), "", "remote.assistance.on.t", [], "remote-assistance") { Undone = true },
     ];
 }
