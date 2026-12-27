@@ -8,7 +8,7 @@
 
 ## Download
 
-**[Download inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (157 MB, 64-bit Windows 10 or 11). There is nothing to install: open it and press **Check this computer**.
+**[Download inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (157 MB, 64-bit Windows 11). There is nothing to install: open it and press **Check this computer**.
 
 ## What it checks
 
@@ -32,22 +32,11 @@ Nothing leaves your computer. inSPYct doesn't connect to the internet, has no ac
 - Past sign-ins and antivirus exclusions need administrator permission. Without it, they are shown as not checked.
 - The program isn't signed. Windows may show a warning the first time you open a downloaded copy, and Smart App Control may block it.
 
-## Not tested yet
-
-Everything runs on one Windows 11 computer so far. These parts are written but haven't been tried for real:
-
-- **Windows 10.**
-- **TeamViewer and AnyDesk logs, and Firefox:** tested with sample files, not with the programs installed. AnyDesk times are assumed to be UTC.
-- **Another antivirus installed:** tested with made-up data.
-- **Full scan to the end** (starting and stopping it works) and the **scan before Windows starts**.
-- **Removing an active threat.**
-- **Some fixes that need administrator permission:** turning off Remote Desktop, the guest account or a service, turning on the firewall, and removing an antivirus exclusion. Turning off Remote Assistance and undoing it works, and so do startup programs, scheduled tasks and the proxy.
-
 If something fails, please [open an issue](https://github.com/gustavoffc/inspyct/issues).
 
 ## Build it
 
-You need Windows 10 or 11 and the .NET 10 SDK.
+You need Windows 11 and the .NET 10 SDK.
 
 ```powershell
 dotnet test tests/Inspyct.Tests

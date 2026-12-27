@@ -239,7 +239,6 @@ Los registros de Windows se van borrando con el tiempo, así que muestra desde q
 - Cada solución, sobre algo creado por la propia prueba, que después se deshace.
 - Revisión real en una computadora con Windows 11.
 - Ventana completa en los dos idiomas y los dos temas.
-- **Pendiente:** lo que figura como no probado en el [README](../README.es.md#todavía-sin-probar).
 
 ## 11. Entregas
 
@@ -253,5 +252,4 @@ Quedan para más adelante: exportar un informe y avisar qué cambió desde la ú
 - Ningún programa puede asegurar que una computadora esté limpia.
 - Sin un certificado pago, Windows mostrará una advertencia la primera vez que se abra.
 - Un atacante con permisos de administrador puede haber borrado los registros.
-- Solo se probó en Windows 11. Windows 10 queda como "debería andar" hasta probarlo.
-- El caso de otro antivirus instalado se probó solo con datos inventados.
+- Es para Windows 11.
