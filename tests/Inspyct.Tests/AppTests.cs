@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Inspyct.App;
 using Inspyct.Core;
 using Inspyct.Core.Windows;
@@ -67,6 +68,26 @@ public sealed class AppTests : IDisposable
         await using var helper = await HelperClient.StartAsync(program, elevated: false);
         Assert.False((await helper!.SendAsync(new HelperRequest(HelperTask.ReadAdminData))).Ok);
         Assert.Equal("", (await helper.SendAsync(new HelperRequest(HelperTask.CancelScan))).Value);
+    }
+
+    /// <summary>Abre la ventana de verdad. Si la dibuja la placa de video, su controlador ocupa más de 100 MB en este proceso.</summary>
+    [Fact, Trait("Speed", "Slow")]
+    public async Task Window_uses_little_memory()
+    {
+        using var app = Process.Start(Path.ChangeExtension(typeof(AppState).Assembly.Location, "exe"));
+        try
+        {
+            for (var i = 0; i < 100 && app.MainWindowHandle == 0; i++) { await Task.Delay(100); app.Refresh(); }
+            Assert.NotEqual(0, app.MainWindowHandle);
+            await Task.Delay(2000);
+            app.Refresh();
+            Assert.InRange(app.PrivateMemorySize64 / 1048576, 1, 100);
+        }
+        finally
+        {
+            app.CloseMainWindow();
+            if (!app.WaitForExit(5000)) app.Kill();
+        }
     }
 
     [Fact]

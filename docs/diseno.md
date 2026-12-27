@@ -217,7 +217,7 @@ Los registros de Windows se van borrando con el tiempo, así que muestra desde q
 
 ## 9. Cómo está armado
 
-- **C# con WPF y .NET 10**, en un solo archivo, sin instalar nada. Pesa unos 68 MB porque lleva todo adentro.
+- **C# con WPF y .NET 10**, en un solo archivo, sin instalar nada. Pesa unos 157 MB porque lleva todo adentro.
 - **Partes separadas:**
   - *Lectores*: traen datos de Windows.
   - *Reglas*: deciden el estado. No tocan Windows, así que se prueban con datos inventados.

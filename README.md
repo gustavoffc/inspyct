@@ -8,7 +8,7 @@
 
 ## Download
 
-**[Download inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (68 MB, 64-bit Windows 10 or 11). There is nothing to install: open it and press **Check this computer**.
+**[Download inSPYct.exe](https://github.com/gustavoffc/inspyct/releases/latest/download/inSPYct.exe)** (157 MB, 64-bit Windows 10 or 11). There is nothing to install: open it and press **Check this computer**.
 
 ## What it checks
 
@@ -51,7 +51,7 @@ You need Windows 10 or 11 and the .NET 10 SDK.
 
 ```powershell
 dotnet test tests/Inspyct.Tests
-dotnet publish src/Inspyct.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
+dotnet publish src/Inspyct.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o dist
 ```
 
 ## License
